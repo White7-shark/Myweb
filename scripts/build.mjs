@@ -635,7 +635,54 @@ ${unique.map((u) => `  <url><loc>${esc(abs(u.path))}</loc><lastmod>${u.lastmod}<
 </urlset>
 `,
 );
+// Every crawler is welcome, search engines and AI assistants alike (the ones that look apps up
+// to recommend them read these pages and /llms.txt).
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+
+/*
+ * /llms.txt: the site in plain Markdown for AI assistants (llmstxt.org), from the same app data
+ * as the pages, so what an assistant reads matches what people see. /llms-full.txt adds each
+ * app's features and answers in full.
+ */
+const plain = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
+const appSummary = (a, full) => {
+  const lines = [
+    `## ${a.name}`,
+    "",
+    `> ${plain(a.tagline)}`,
+    "",
+    `- Platform: ${a.platform}${a.status === "live" ? ` — free on Google Play: ${a.playUrl}` : ` (${STATUS_LABEL[a.status] ?? "coming soon"})`}`,
+    `- Price: ${plain(a.price)}`,
+    `- Page: ${abs(`/apps/${a.slug}`)}`,
+    ...(a.docs ? docPagesOf(a).map((d) => `- ${d.label}: ${abs(`/apps/${a.slug}/${d.page}`)}`) : a.privacyUrl ? [`- Privacy policy: ${abs(a.privacyUrl)}`] : []),
+    ...(a.languages ? [`- Languages: ${a.languages.length}`] : []),
+    "",
+    ...(a.intro ?? []).map(plain).flatMap((p) => [p, ""]),
+  ];
+  if (a.uses?.length) lines.push("### What people use it for", "", ...a.uses.map((u) => `- ${plain(u.title)}: ${plain(u.desc)}`), "");
+  if (full) {
+    for (const f of a.features ?? []) lines.push(`### ${plain(f.title)}`, "", plain(f.desc), "", ...(f.points ?? []).map((pt) => `- ${plain(pt)}`), "");
+    if (a.faq?.length) lines.push("### Questions", "", ...a.faq.flatMap((q) => [`**${plain(q.q)}**`, plain(q.a), ""]));
+  }
+  return lines.join("\n");
+};
+const llms = (full) =>
+  [
+    `# ${SITE.name}`,
+    "",
+    `> ${plain(SITE.description)}`,
+    "",
+    `Made by ${SITE.developer} in ${SITE.location}. ${full ? "" : `The full text of every app's features and answers: ${abs("/llms-full.txt")}`}`.trim(),
+    "",
+    ...APPS.filter((a) => a.status !== "development").map((a) => appSummary(a, full)),
+    "## Contact",
+    "",
+    `- About the developer: ${abs("/about")}`,
+    ...SITE.socials.map((s) => `- ${s.label}: ${s.url}`),
+    "",
+  ].join("\n");
+write("llms.txt", llms(false));
+write("llms-full.txt", llms(true));
 write(
   "site.webmanifest",
   JSON.stringify(
