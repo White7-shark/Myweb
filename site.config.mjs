@@ -14,7 +14,7 @@ export const SITE = {
   developer: "Evans Opoku",
   tagline: "Private, offline-first apps for everyday life",
   description:
-    "Apps by Evans Opoku: private, offline-first Android apps that keep your data on your phone. Home of Personify Life, the all-in-one planner, diary, money tracker and phone app.",
+    "Apps by Evans Opoku: private, offline-first Android apps that keep your data on your phone. Home of Personify Life, the all-in-one planner, diary, money tracker and phone app, and Dr. File, the file manager that recovers, repairs, scans and edits your files.",
   location: "Kumasi, Ghana",
   phone: "+233549007619",
   phoneLabel: "+233 549 007 619",

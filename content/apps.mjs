@@ -215,7 +215,7 @@ export const APPS = [
     metaTitle: "file manager, recovery, PDF & document scanner app for Android",
     metaDescription:
       "Dr. File is an Android file manager that recovers deleted files, repairs broken ones, scans documents, edits PDFs, converts files, frees space and hides secret messages — on your phone.",
-    status: "soon", // in Google Play's production review; set "live" once it's published
+    status: "live", // published on Google Play
     platform: "Android",
     price: "Free, with optional Premium",
     /** Shown under the store button (the default says "No ads · No account"). */
@@ -227,7 +227,7 @@ export const APPS = [
     playUrl: "https://play.google.com/store/apps/details?id=com.sharkapps.drfile",
     privacyUrl: "/apps/drfile/privacy",
     version: "1.0.0",
-    updated: "2026-11-23",
+    updated: "2026-12-02",
     languages: ["English", "中文", "हिन्दी", "Español", "Français", "العربية", "বাংলা", "Português", "Русский"],
     languageCodes: ["en", "zh", "hi", "es", "fr", "ar", "bn", "pt", "ru"],
     intro: [
@@ -276,7 +276,7 @@ export const APPS = [
       { q: "How much is Premium?", a: "From about US$2.99 a month. There are monthly, 3-month and yearly plans; the longer ones cost less a month. Google Play shows the price in your own currency, and new subscribers can start with a 7-day free trial. Cancel any time in Google Play." },
       { q: "Does Premium work without internet?", a: "Yes. Every Premium tool works offline, and Dr. File keeps track of your plan itself. Once a week it needs the internet for a moment to confirm the time and your plan with Google Play — even with the app closed, it checks in the background." },
       { q: "Can I get a refund?", a: "Premium is billed through Google Play. Payments generally aren't refunded once Premium is on, except where the law requires it or Google Play's refund policies allow it. Charged by mistake? Ask in Google Play or email us with the order number. See the full refund policy." },
-      { q: "When is Dr. File on Google Play?", a: "Its first public version is in Google Play's final review now and will be out very soon. This page gets the download button the moment it's published." },
+      { q: "Where can I get Dr. File?", a: "Free on Google Play, for Android phones and tablets. Search for \"Dr. File\" or use the Get it on Google Play button on this page." },
     ],
     tags: ["File manager", "File recovery", "Photo recovery", "Video repair", "Document scanner", "PDF editor", "OCR", "File converter", "Storage cleaner", "File transfer", "Steganography", "Vault", "Offline AI"],
     /** Pages from the app's own text (content/drfile-docs.mjs), at /apps/drfile/<page>. */
