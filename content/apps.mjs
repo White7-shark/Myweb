@@ -14,6 +14,7 @@
  * the link is shared). Screenshots, if any, are listed in `screenshots`.
  */
 import { DRFILE_DOCS } from "./drfile-docs.mjs";
+import { DRFILE_GUIDES } from "./drfile-guides.mjs";
 
 export const APPS = [
   {
@@ -281,6 +282,8 @@ export const APPS = [
     tags: ["File manager", "File recovery", "Photo recovery", "Video repair", "Document scanner", "PDF editor", "OCR", "File converter", "Storage cleaner", "File transfer", "Steganography", "Vault", "Offline AI"],
     /** Pages from the app's own text (content/drfile-docs.mjs), at /apps/drfile/<page>. */
     docs: DRFILE_DOCS,
+    /** How-to guides at /apps/drfile/guides (content/drfile-guides.mjs). */
+    guides: DRFILE_GUIDES,
     screenshots: [
       { src: "/apps/drfile/screens/home-light.webp", alt: "Dr. File home screen: phone storage, Ask Dr. File and quick tools", caption: "Home — storage and quick tools" },
       { src: "/apps/drfile/screens/home-dark.webp", alt: "Dr. File home screen in the dark theme", caption: "Home in the dark theme" },

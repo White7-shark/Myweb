@@ -191,3 +191,26 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .plans td { color: #c8d0dd; }
 .plans .row-about { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 .plans-more { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: rgba(52, 231, 196, 0.07); border: 1px solid rgba(52, 231, 196, 0.2); color: #d2d9e4; }
+
+/* How-to guides (/apps/<slug>/guides). */
+.grid-3 { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+.guide-card { display: block; text-decoration: none; color: inherit; transition: transform 0.15s ease, border-color 0.15s ease; }
+.guide-card:hover { transform: translateY(-2px); border-color: rgba(52, 231, 196, 0.35); }
+.guide-card h3 { margin: 10px 0 6px; font-size: 1.02rem; line-height: 1.35; }
+.guide-ic { display: inline-flex; width: 40px; height: 40px; border-radius: 12px; align-items: center; justify-content: center; color: var(--teal-soft); background: rgba(52, 231, 196, 0.08); border: 1px solid rgba(52, 231, 196, 0.2); }
+.guide h1 { margin: 6px 0 16px; }
+.answer { margin: 0 0 24px; }
+.answer p:not(.label) { font-size: 1.05rem; color: #e8edf5; margin: 4px 0 12px; }
+.where { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.where-path { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.where-arrow { color: var(--teal-soft); font-weight: 700; }
+.step-map { list-style: none; padding: 0; margin: 12px 0 28px; display: grid; gap: 14px; counter-reset: none; }
+@media (min-width: 900px) { .step-map { grid-template-columns: repeat(2, 1fr); } }
+.step { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 18px; position: relative; }
+.step h3 { margin: 2px 0 4px; font-size: 1.02rem; }
+.step p { margin: 0; color: #c9d1de; font-size: 0.95rem; }
+.step-n { flex: none; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #0b0e15; background: linear-gradient(135deg, var(--teal), var(--teal-soft)); box-shadow: 0 6px 16px -6px rgba(52, 231, 196, 0.6); }
+.cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 28px 0; }
+.cta > div { flex: 1 1 220px; }
+.cta h2 { margin: 0 0 4px; font-size: 1.2rem; }

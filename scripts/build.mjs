@@ -412,6 +412,13 @@ ${app.lucidShots?.length ? `<section class="wrap section" id="lucid">${sectionLa
   </div>
 </section>
 
+${app.guides?.length ? `<section class="wrap section" id="guides">
+  ${sectionLabel("Guides")}
+  <h2>How to do it with ${esc(app.shortName)}</h2>
+  <div class="grid grid-3">${app.guides.slice(0, 6).map((g) => guideCard(app, g)).join("")}</div>
+  <p><a class="btn btn-ghost" href="/apps/${app.slug}/guides">All ${app.guides.length} guides</a></p>
+</section>` : ""}
+
 <section class="wrap section prose" id="faq">
   ${sectionLabel("FAQ")}
   <h2>${esc(app.name)} questions</h2>
@@ -468,7 +475,7 @@ const DOC_PAGES = [
 const docPagesOf = (app) => DOC_PAGES.filter((d) => !d.needs || app.docs?.[d.needs]);
 
 function docNav(app, current) {
-  return `<nav class="doc-nav" aria-label="${esc(app.shortName)} pages">${[{ page: "", label: "Overview" }, ...docPagesOf(app)]
+  return `<nav class="doc-nav" aria-label="${esc(app.shortName)} pages">${[{ page: "", label: "Overview" }, ...(app.guides?.length ? [{ page: "guides", label: "Guides" }] : []), ...docPagesOf(app)]
     .map((d) => `<a class="chip${d.page === current ? " chip-mono" : ""}" href="/apps/${app.slug}${d.page ? `/${d.page}` : ""}"${d.page === current ? ' aria-current="page"' : ""}>${esc(d.label)}</a>`)
     .join("")}</nav>`;
 }
@@ -555,6 +562,105 @@ function docPage(app, page) {
   });
 }
 
+/* ------------------------------------------------------------- guides */
+
+function guideCard(app, g) {
+  return `<a class="glass card tight guide-card" href="/apps/${app.slug}/guides/${g.slug}"><span class="guide-ic">${icon(g.icon, 22)}</span><h3>${esc(g.title)}</h3><p class="muted small">${esc(g.short)}</p></a>`;
+}
+
+/** The steps as a numbered map: the shape of the job at a glance, then the words. */
+function stepMap(steps) {
+  return `<ol class="step-map">${steps.map((s, i) => `<li class="glass step" id="step-${i + 1}"><span class="step-n" aria-hidden="true">${i + 1}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join("")}</ol>`;
+}
+
+/** "Tools → Recovery Lab" as a path of chips. */
+const wherePath = (where) =>
+  `<p class="where"><span class="muted small">Where in the app</span> ${where
+    .split(/,\s*/)
+    .map((w) => `<span class="where-path">${w.split(/\s*→\s*/).map((part) => `<span class="chip chip-mono">${esc(part)}</span>`).join('<span class="where-arrow" aria-hidden="true">›</span>')}</span>`)
+    .join('<span class="muted small"> or </span>')}</p>`;
+
+function guidesIndexPage(app) {
+  const path = `/apps/${app.slug}/guides`;
+  const body = `
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/apps">Apps</a> / <a href="/apps/${app.slug}">${esc(app.name)}</a> / <span>Guides</span></nav>
+<section class="wrap section doc">
+  <div class="doc-head"><img src="/apps/${app.slug}/icon-256.webp" width="64" height="64" alt="" class="app-icon"><div>${sectionLabel(app.name)}<h1>${esc(app.name)} guides</h1></div></div>
+  ${docNav(app, "guides")}
+  <p class="lead">Step-by-step answers to the things people most often need to do with the files on their phone: get deleted photos back, fix a video that won't play, scan to PDF, free up space and more. Every step happens on your phone; nothing is uploaded.</p>
+  <div class="grid grid-3">${app.guides.map((g) => guideCard(app, g)).join("")}</div>
+  <div class="row">${storeButton(app, true)}</div>
+</section>`;
+  return layout({
+    path,
+    title: `${app.name} guides — recover, repair, scan, convert and free up space on Android`,
+    description: `How-to guides for ${app.name}: recover deleted photos, fix videos that won't play, scan to PDF, edit PDFs, free up storage, send files without a cable and more, on Android.`,
+    image: `/apps/${app.slug}/og.jpg`,
+    appId: app.packageId,
+    body,
+    schema: [
+      { "@context": "https://schema.org", "@type": "CollectionPage", name: `${app.name} guides`, url: abs(path), hasPart: app.guides.map((g) => ({ "@type": "TechArticle", headline: g.title, url: abs(`${path}/${g.slug}`) })) },
+      breadcrumbs([{ name: "Home", path: "/" }, { name: "Apps", path: "/apps" }, { name: app.name, path: `/apps/${app.slug}` }, { name: "Guides", path }]),
+    ],
+  });
+}
+
+function guidePage(app, g) {
+  const path = `/apps/${app.slug}/guides/${g.slug}`;
+  const related = (g.related ?? []).map((s) => app.guides.find((x) => x.slug === s)).filter(Boolean);
+  const body = `
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/apps">Apps</a> / <a href="/apps/${app.slug}">${esc(app.name)}</a> / <a href="/apps/${app.slug}/guides">Guides</a> / <span>${esc(g.title)}</span></nav>
+<article class="wrap section prose doc guide">
+  ${sectionLabel(`${app.name} guide`)}
+  <h1>${esc(g.title)}</h1>
+  <div class="glass card answer"><p class="label">/ Quick answer</p><p>${esc(g.answer)}</p>${wherePath(g.where)}</div>
+
+  <h2>Step by step</h2>
+  ${stepMap(g.steps)}
+  ${g.shots?.length ? `<h2>What it looks like</h2>${shotStrip(g.shots)}` : ""}
+
+  ${g.tips?.length ? `<section class="glass card doc-section"><h2>Tips</h2><ul class="ticks">${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>` : ""}
+  ${g.limits ? `<section class="glass card doc-section"><h2>When it won't work</h2><p>${esc(g.limits)}</p></section>` : ""}
+  <section class="glass card doc-section"><h2>Free or Premium?</h2><p>${esc(g.plan)} <a href="/apps/${app.slug}/premium">Free &amp; Premium</a></p></section>
+  ${g.faq?.length ? `<h2>Questions</h2><div class="faq">${g.faq.map((f) => `<details class="glass"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</div>` : ""}
+
+  <div class="glass card cta"><img src="/apps/${app.slug}/icon-256.webp" width="56" height="56" alt="" class="app-icon"><div><h2>Try it in ${esc(app.name)}</h2><p class="muted">${esc(app.ctaNote ?? "Free on Android.")}</p></div>${storeButton(app, true)}</div>
+
+  ${related.length ? `<h2>Related guides</h2><div class="grid grid-3">${related.map((r) => guideCard(app, r)).join("")}</div>` : ""}
+</article>`;
+  const howTo = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: g.title,
+    description: g.answer,
+    tool: [{ "@type": "HowToTool", name: app.name }],
+    ...(g.shots?.[0] ? { image: abs(g.shots[0].src) } : {}),
+    step: g.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.text, url: `${abs(path)}#step-${i + 1}` })),
+  };
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: g.title,
+    description: g.description,
+    url: abs(path),
+    image: abs(g.shots?.[0]?.src ?? `/apps/${app.slug}/og.jpg`),
+    dateModified: app.updated,
+    author: { "@type": "Person", name: SITE.developer, url: abs("/about") },
+    about: { "@type": "SoftwareApplication", name: app.name, operatingSystem: app.platform, applicationCategory: app.category, url: abs(`/apps/${app.slug}`) },
+  };
+  const faq = g.faq?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : [];
+  return layout({
+    path,
+    title: `${g.title} — ${app.name}`,
+    description: g.description,
+    image: g.shots?.[0]?.src ?? `/apps/${app.slug}/og.jpg`,
+    type: "article",
+    appId: app.packageId,
+    body,
+    schema: [article, howTo, ...faq, breadcrumbs([{ name: "Home", path: "/" }, { name: "Apps", path: "/apps" }, { name: app.name, path: `/apps/${app.slug}` }, { name: "Guides", path: `/apps/${app.slug}/guides` }, { name: g.title, path }])],
+  });
+}
+
 function aboutPage() {
   const body = `
 <section class="wrap section page-head about-head">
@@ -617,6 +723,10 @@ write("about/index.html", aboutPage());
 write("404.html", notFoundPage());
 for (const app of APPS) write(`apps/${app.slug}/index.html`, appPage(app));
 for (const app of APPS.filter((a) => a.docs)) for (const d of docPagesOf(app)) write(`apps/${app.slug}/${d.page}/index.html`, docPage(app, d.page));
+for (const app of APPS.filter((a) => a.guides?.length)) {
+  write(`apps/${app.slug}/guides/index.html`, guidesIndexPage(app));
+  for (const g of app.guides) write(`apps/${app.slug}/guides/${g.slug}/index.html`, guidePage(app, g));
+}
 
 const urls = [
   { path: "/", priority: "1.0", lastmod: TODAY },
@@ -624,6 +734,7 @@ const urls = [
   ...APPS.map((a) => ({ path: `/apps/${a.slug}`, priority: "0.9", lastmod: a.updated })),
   { path: "/about", priority: "0.6", lastmod: TODAY },
   ...APPS.filter((a) => a.privacyUrl?.startsWith("/")).map((a) => ({ path: a.privacyUrl, priority: "0.4", lastmod: a.updated })),
+  ...APPS.filter((a) => a.guides?.length).flatMap((a) => [{ path: `/apps/${a.slug}/guides`, priority: "0.8", lastmod: a.updated }, ...a.guides.map((g) => ({ path: `/apps/${a.slug}/guides/${g.slug}`, priority: "0.8", lastmod: a.updated }))]),
   ...APPS.filter((a) => a.docs).flatMap((a) => docPagesOf(a).map((d) => ({ path: `/apps/${a.slug}/${d.page}`, priority: d.page === "help" ? "0.6" : "0.4", lastmod: a.updated }))),
 ];
 const unique = [...new Map(urls.map((u) => [u.path, u])).values()];
@@ -660,6 +771,14 @@ const appSummary = (a, full) => {
     ...(a.intro ?? []).map(plain).flatMap((p) => [p, ""]),
   ];
   if (a.uses?.length) lines.push("### What people use it for", "", ...a.uses.map((u) => `- ${plain(u.title)}: ${plain(u.desc)}`), "");
+  if (a.guides?.length) {
+    lines.push("### How-to guides", "");
+    for (const g of a.guides) {
+      lines.push(`- [${g.title}](${abs(`/apps/${a.slug}/guides/${g.slug}`)}): ${plain(g.answer)}`);
+      if (full) lines.push(...g.steps.map((st, i) => `  ${i + 1}. ${plain(st.title)}: ${plain(st.text)}`), `  - ${plain(g.plan)}`);
+    }
+    lines.push("");
+  }
   if (full) {
     for (const f of a.features ?? []) lines.push(`### ${plain(f.title)}`, "", plain(f.desc), "", ...(f.points ?? []).map((pt) => `- ${plain(pt)}`), "");
     if (a.faq?.length) lines.push("### Questions", "", ...a.faq.flatMap((q) => [`**${plain(q.q)}**`, plain(q.a), ""]));
@@ -704,4 +823,4 @@ write(
 if (!existsSync(join(OUT, "privacy", "index.html"))) {
   console.warn("warning: public/privacy/index.html is missing — /privacy will 404");
 }
-console.log(`Built ${4 + APPS.length + APPS.filter((a) => a.docs).reduce((n, a) => n + docPagesOf(a).length, 0)} pages for ${BASE} into dist/`);
+console.log(`Built ${4 + APPS.length + APPS.filter((a) => a.docs).reduce((n, a) => n + docPagesOf(a).length, 0) + APPS.reduce((n, a) => n + (a.guides?.length ? a.guides.length + 1 : 0), 0)} pages for ${BASE} into dist/`);
