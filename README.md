@@ -92,6 +92,6 @@ node scripts/build-policy-page.mjs --theme=site --out=../myweb/public/privacy/in
 ## Photo Plus's privacy policy
 
 `public/apps/photoplus/privacy/index.html`, served at `/apps/photoplus/privacy`,
-is the address on file in Google Play for Photo Plus (`com.photoplus`). It is
+is the address on file in Google Play for Photo Plus (`com.sharkapps.photoplus`). It is
 written by hand in the same style as `/privacy`; keep it in step with the
 policy inside the app (Settings → Privacy policy) and keep the address.
