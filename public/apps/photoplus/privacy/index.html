@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Photo Plus</title>
+<meta name="description" content="How Photo Plus handles your information: your photos are edited on your phone and never uploaded, what Google AdMob and Google Play see, the permissions it asks for, and your choices.">
+<link rel="canonical" href="https://aboutevans.vercel.app/apps/photoplus/privacy">
+<meta name="robots" content="index, follow">
+<!-- Photo Plus (com.photoplus) privacy policy: the address on file in Google Play.
+     Keep it in step with the policy inside the app (Settings → Privacy policy). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; }
+  .font-display { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }
+  .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: #0a0d13; color: #e2e8f0;
+    font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    position: relative; overflow-x: hidden;
+  }
+
+  /* ambient background, as on the rest of the site */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+  .blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.35; }
+  .blob-teal {
+    width: 480px; height: 480px; top: -120px; left: -100px;
+    background: radial-gradient(circle at 30% 30%, #34e7c4, transparent 70%);
+  }
+  .blob-violet {
+    width: 520px; height: 520px; top: 30%; right: -160px;
+    background: radial-gradient(circle at 60% 40%, #a78bfa, transparent 70%);
+  }
+  .noise {
+    position: absolute; inset: 0; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+
+  .wrap { max-width: 820px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  /* top bar, mirroring the site's glass nav */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border-radius: 16px; padding: 12px 18px; margin-bottom: 32px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.09);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 20px 40px -20px rgba(0,0,0,0.6);
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-weight: 600; letter-spacing: -0.01em; color: #fff; text-decoration: none; font-size: 15px;
+  }
+  .mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 28px; width: 28px; border-radius: 9px; font-size: 13px; font-weight: 700;
+    background: linear-gradient(135deg, rgba(52,231,196,0.9), rgba(167,139,250,0.9)); color: #0a0d13;
+  }
+  .back { font-size: 13px; color: #94a3b8; text-decoration: none; white-space: nowrap; }
+  .back:hover { color: #7dd8ff; }
+
+  /* the glass sheet the document sits on */
+  .panel {
+    position: relative; border-radius: 22px; padding: 32px 26px 36px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.09);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 20px 40px -20px rgba(0,0,0,0.6);
+  }
+  @media (min-width: 640px) { .panel { padding: 44px 46px 48px; } }
+
+  .label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(94,234,212,0.7); margin: 0 0 14px;
+  }
+  h1 {
+    font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(30px, 6vw, 42px); line-height: 1.1; font-weight: 600;
+    letter-spacing: -0.02em; color: #fff; margin: 0 0 10px;
+  }
+  .updated {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px; color: #64748b; margin: 0;
+  }
+  .lede {
+    margin: 26px 0 0; padding: 18px 20px; border-radius: 14px;
+    background: rgba(52,231,196,0.05);
+    border: 1px solid rgba(52,231,196,0.16);
+    color: #cbd5e1; font-size: 16px;
+  }
+  section { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 26px; margin-top: 30px; }
+  h2 {
+    font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    font-size: 19px; line-height: 1.3; font-weight: 600; color: #fff; margin: 0 0 12px;
+  }
+  p { margin: 0 0 14px; color: rgba(203,213,225,0.88); }
+  p:last-child { margin-bottom: 0; }
+  a { color: #5eead4; text-decoration: none; border-bottom: 1px solid rgba(94,234,212,0.35); }
+  a:hover { color: #7dd8ff; border-bottom-color: rgba(125,216,255,0.5); }
+  .nav a, .foot a { border-bottom: none; }
+
+  .foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 28px; font-size: 12px; color: #64748b;
+  }
+  .foot a { color: #64748b; }
+  .foot a:hover { color: #5eead4; }
+
+  a:focus-visible { outline: 2px solid #34e7c4; outline-offset: 3px; border-radius: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob blob-teal"></div>
+    <div class="blob blob-violet"></div>
+    <div class="noise"></div>
+  </div>
+
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/">
+        <span class="mark">EO</span>
+        <span>Evans Opoku</span>
+      </a>
+      <a class="back" href="/#apps">&larr; Back to apps</a>
+    </nav>
+
+    <main class="panel">
+      <p class="label">/ Photo Plus</p>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Effective 15 December 2026</p>
+
+      <p class="lede">Photo Plus edits your photos on your own phone. They are never uploaded by us, there is no account, and we don’t collect your name, email, contacts or location. This policy explains exactly what the app keeps on your phone, the few things that use the internet, and your choices.</p>
+
+      <section>
+        <h2>In short</h2>
+        <p>Photo Plus is a photo editing app for Android (package <code>com.photoplus</code>), made by Evans Opoku in Kumasi, Ghana. You don’t need an account to use it.</p>
+        <p>Your photos and videos are edited on your phone and are never uploaded by us. We don’t ask for your name, email, contacts or location, we have no servers that store your information, and we don’t sell personal information. On the free plan, ads are shown by Google AdMob; purchases are handled by Google Play.</p>
+      </section>
+      <section>
+        <h2>Your photos and videos</h2>
+        <p>Photos you open in Photo Plus are edited on your phone. Every effect — the editor’s tools, skin and hair colour, Spotlight, props, picture frames, Photo Arts, Toon Studio, Scene Swap, Product Studio and the rest — runs on the phone’s own processor, using AI models that are stored in the app. Your photos are not sent to us or to any AI service.</p>
+        <p>Photo Plus keeps the photos you work on and the results you make in its own private storage on your phone (your projects and the in-app gallery), and saves a copy to your phone’s gallery when you choose to. A photo leaves your phone only when you share it to another app yourself, and from then on that app’s own policy applies.</p>
+      </section>
+      <section>
+        <h2>Information stored on your phone</h2>
+        <p>Photo Plus stores your settings, language, projects, edits (so you can change them later), saved looks and setups, the props you make, reward points, how many free uses you have left today, and your plan status. With the Lucid theme it also reads your wallpaper’s colours (and, where Android allows, the wallpaper picture) and keeps the photo or clip you choose as a background.</p>
+        <p>All of this stays on your phone, inside the app’s private storage, and is not sent to us.</p>
+      </section>
+      <section>
+        <h2>What leaves your phone</h2>
+        <p>Photo Plus connects to the internet only for these things. None of them carry your photos or personal details; like every internet request, they reveal your IP address to the service contacted.</p>
+        <ul><li><strong>Ads</strong> on the free plan, from Google AdMob (see Advertising).</li><li><strong>Purchases and updates</strong> through Google Play: buying or restoring Premium, and checking whether a newer version of the app is available.</li><li><strong>The time</strong>: to keep daily allowances, rewards and Premium time fair, the app checks the current time with Google and Cloudflare servers.</li><li><strong>AI models, only if one is missing</strong>: the app’s AI models are normally built into it. If one isn’t, you can download it in Settings → AI models, from Google’s model storage (storage.googleapis.com) or Hugging Face (huggingface.co). The app only downloads the model file; it sends nothing about you or your photos.</li><li><strong>Google services on your phone</strong>: face and person detection use Google ML Kit through Google Play services, which may download its own models and send diagnostic and usage information to Google under Google’s terms. Your photos are processed on the phone and are not sent by these features.</li></ul>
+      </section>
+      <section>
+        <h2>Permissions, and what each is for</h2>
+        <ul><li><strong>Photos</strong> (and, on older Android versions, storage): to open the photos you choose. On newer Android versions you can allow only selected photos.</li><li><strong>Notifications</strong>: to tell you when an update is ready, and to show progress while a long job (such as a video or a batch of photos) finishes in the background.</li><li><strong>Internet and network state</strong>: for the connections listed above.</li><li><strong>Foreground service</strong>: so a long job you started can finish if you leave the app.</li><li><strong>Advertising ID</strong> (added by Google’s ads library): used by AdMob on the free plan.</li></ul>
+        <p>Photo Plus does not ask for your camera, microphone, contacts, location or phone. You can change any permission at any time in your phone’s settings.</p>
+      </section>
+      <section>
+        <h2>Advertising</h2>
+        <p>On the free plan, Photo Plus shows ads from Google AdMob, including rewarded ads you choose to watch to unlock a feature. AdMob may collect your device’s advertising ID, IP address, and information about your device and how you interact with ads, to show and measure ads and to prevent fraud. Premium has no ads.</p>
+        <p>Where the law requires it (for example in the European Economic Area, the UK and Switzerland), the app asks for your consent with Google’s consent form before ads are personalised, and you can change your choice at any time under Settings → Ad privacy choices. You can also reset or delete your advertising ID in your phone’s settings. Google’s privacy policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy</a>; how Google uses information from apps that use its services: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">policies.google.com/technologies/partner-sites</a>.</p>
+      </section>
+      <section>
+        <h2>Purchases</h2>
+        <p>Premium is bought and managed through Google Play. Google processes the payment; Photo Plus receives only the status of your subscription, never your card or payment details. You can cancel any time in Google Play → Payments &amp; subscriptions.</p>
+      </section>
+      <section>
+        <h2>Crash reports in test versions</h2>
+        <p>Test versions of Photo Plus (for example during closed testing on Google Play) show a report on screen if the app stops unexpectedly, with buttons to copy or share it. The report describes the app and your phone model and Android version, not your photos. Nothing is sent automatically: it reaches us only if you choose to share it. Google Play may also give developers anonymous crash and performance statistics from Android, which you can turn off in your phone’s settings.</p>
+      </section>
+      <section>
+        <h2>Sharing Photo Plus</h2>
+        <p>When you share Photo Plus with a friend (from Rewards), the app you choose receives the picture and words, and the words are copied to your clipboard so you can paste them. The link carries a tag saying it came from a share in the app; it does not identify you.</p>
+      </section>
+      <section>
+        <h2>What we don’t do</h2>
+        <p>We don’t require an account. We don’t collect your name, email, contacts or location. We don’t use analytics or tracking tools of our own. We don’t upload your photos, and we don’t sell, rent or share personal information.</p>
+      </section>
+      <section>
+        <h2>Children</h2>
+        <p>Photo Plus is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
+      </section>
+      <section>
+        <h2>Keeping and deleting your information</h2>
+        <p>Information on your phone stays until you delete it. You can delete photos, results and projects in the app, clear Photo Plus’s storage in your phone’s settings, or uninstall the app to remove everything it stored. Photos you saved to your phone’s gallery stay there until you delete them. We hold no copy of your information on any server, so there is nothing else to delete.</p>
+      </section>
+      <section>
+        <h2>Security</h2>
+        <p>Your information stays on your phone, protected by Android’s private app storage. The app’s connections to the internet use encryption (HTTPS), and downloaded AI models are checked against a fixed fingerprint before they are used.</p>
+      </section>
+      <section>
+        <h2>Your rights</h2>
+        <p>Depending on where you live, you may have rights to access, correct or delete your personal information and to object to how it is used. Because Photo Plus keeps your information on your phone, you can do most of this yourself in the app and in your phone’s settings; for advertising, use Ad privacy choices or contact Google. For anything else, contact us.</p>
+      </section>
+      <section>
+        <h2>Changes to this policy</h2>
+        <p>If Photo Plus changes how it handles information, this policy changes with it, at this same address, and the date at the top changes too. Important changes will also be shown in the app.</p>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <p>Questions about this policy or the app can be sent to <a href="mailto:gnkhars23@gmail.com">gnkhars23@gmail.com</a>, or by phone or WhatsApp to <a href="tel:+233549007619">+233 54 900 7619</a>.</p>
+      </section>
+    </main>
+
+    <div class="foot">
+      <span>&copy; 2026 Evans Opoku</span>
+      <span>Photo Plus · com.photoplus</span>
+    </div>
+  </div>
+</body>
+</html>
