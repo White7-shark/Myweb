@@ -228,7 +228,7 @@ export const APPS = [
     playUrl: "https://play.google.com/store/apps/details?id=com.sharkapps.drfile",
     privacyUrl: "/apps/drfile/privacy",
     version: "1.0.0",
-    updated: "2026-12-02",
+    updated: "2026-12-19",
     languages: ["English", "中文", "हिन्दी", "Español", "Français", "العربية", "বাংলা", "Português", "Русский"],
     languageCodes: ["en", "zh", "hi", "es", "fr", "ar", "bn", "pt", "ru"],
     intro: [
@@ -254,7 +254,8 @@ export const APPS = [
       { icon: "send", title: "Device Bridge", desc: "Send files between devices over Wi-Fi — no internet, no cable.", points: ["To another phone with Dr. File, or any computer, iPhone or iPad with a browser", "Pair by scanning a QR code", "Every file checked on arrival", "Send your installed apps as .apk files"] },
       { icon: "sparkles", title: "Dr. File AI", desc: "Ask about your files in your own words — on the phone.", points: ["“Find the PDF about my rent”, “why won't this video play?”", "Explains, finds, converts and creates documents", "Premium: edits words, dates and details in your own files", "Runs on your phone; nothing is sent to a server"] },
       { icon: "lock", title: "Privacy and security", desc: "Keep private files private.", points: ["Vault: files encrypted behind your PIN or fingerprint", "Lock any file with a password (AES-256)", "App lock: PIN or fingerprint before Dr. File opens", "Remove location and camera details from photos before sharing"] },
-      { icon: "wallet", title: "Free, with optional Premium", desc: "Free with a few light ads and daily allowances on the pro tools.", points: ["Premium: no ads, no daily limits, 4K upscaling, folder sync, AI file editing", "Monthly, every 3 months or yearly, from about US$2.99 a month in your own currency, with a 7-day free trial for new subscribers", "Works offline — just go online once a week", "Daily check-ins, tasks and short ads earn points", "Points unlock a single feature for a day, or whole days of Premium"] },
+      { icon: "palette", title: "Make it yours", desc: "Choose how Dr. File looks, in Settings → Look and feel.", points: ["Dark: true black, like most apps' dark mode — easy on the eyes and the battery", "Light: a warm espresso look with soft glass cards", "Your accent colour: Copper, Ocean, Emerald, Violet, Rose, Teal, Gold or Graphite", "Lucid: your wallpaper, a photo or a video behind liquid-glass cards", "Auto follows your phone's light or dark setting"] },
+      { icon: "wallet", title: "Free, with optional Premium", desc: "Free with a few light ads and daily allowances on the pro tools.", points: ["Premium: no ads, no daily limits, 4K upscaling, folder sync, AI file editing", "Monthly, every 3 months or yearly, from about US$2.99 a month in your own currency, with a 7-day free trial for new subscribers", "Works offline — it checks in by itself whenever your phone is online, even with the app closed", "Daily check-ins, tasks and short ads earn points", "Points unlock a single feature for a day, or whole days of Premium"] },
     ],
     uses: [
       { title: "File manager for Android", desc: "Browse, copy, move, zip and share every file on the phone, SD card and USB drive — it can be your default file manager." },
@@ -275,7 +276,9 @@ export const APPS = [
       { q: "How do I get Premium for free?", a: "Check in daily, finish the day's tasks (like scanning a document or sending a file with Device Bridge) and watch a few short ads for points. Points unlock one feature for a day, or whole days of Premium." },
       { q: "Which languages does Dr. File support?", a: "English, Chinese, Hindi, Spanish, French, Arabic, Bengali, Portuguese and Russian." },
       { q: "How much is Premium?", a: "From about US$2.99 a month. There are monthly, 3-month and yearly plans; the longer ones cost less a month. Google Play shows the price in your own currency, and new subscribers can start with a 7-day free trial. Cancel any time in Google Play." },
-      { q: "Does Premium work without internet?", a: "Yes. Every Premium tool works offline, and Dr. File keeps track of your plan itself. Once a week it needs the internet for a moment to confirm the time and your plan with Google Play — even with the app closed, it checks in the background." },
+      { q: "Does Premium work without internet?", a: "Yes. Every Premium tool works offline, and Dr. File keeps track of your plan itself. Once a week it needs the internet for a moment to confirm the time and your plan with Google Play. You don't have to open Dr. File for that: it checks by itself as soon as your phone is online, even with the app closed." },
+      { q: "Does Dr. File have a dark mode?", a: "Yes. In Settings → Look and feel, Dark is true black, like most apps' dark mode, and Light is a warm espresso look. Auto follows your phone, and Lucid puts your wallpaper, a photo or a video behind the app. You can also pick an accent colour: Copper, Ocean, Emerald, Violet, Rose, Teal, Gold or Graphite." },
+      { q: "Why does Dr. File check my phone's date and time?", a: "Premium, rewards and the daily allowances run on the real time, so changing the phone's clock can't stretch them. If your phone's date or time is wrong, Dr. File asks you to set it right and confirms it online. With the time set automatically, you won't normally see this — including after restarting your phone." },
       { q: "Can I get a refund?", a: "Premium is billed through Google Play. Payments generally aren't refunded once Premium is on, except where the law requires it or Google Play's refund policies allow it. Charged by mistake? Ask in Google Play or email us with the order number. See the full refund policy." },
       { q: "Where can I get Dr. File?", a: "Free on Google Play, for Android phones and tablets. Search for \"Dr. File\" or use the Get it on Google Play button on this page." },
     ],
@@ -285,8 +288,7 @@ export const APPS = [
     /** How-to guides at /apps/drfile/guides (content/drfile-guides.mjs). */
     guides: DRFILE_GUIDES,
     screenshots: [
-      { src: "/apps/drfile/screens/home-light.webp", alt: "Dr. File home screen: phone storage, Ask Dr. File and quick tools", caption: "Home — storage and quick tools" },
-      { src: "/apps/drfile/screens/home-dark.webp", alt: "Dr. File home screen in the dark theme", caption: "Home in the dark theme" },
+      { src: "/apps/drfile/screens/home-dark.webp", alt: "Dr. File home screen: phone storage, Ask Dr. File and quick tools, in the espresso theme", caption: "Home — storage and quick tools" },
       { src: "/apps/drfile/screens/files-dark.webp", alt: "The file manager with two files selected", caption: "File manager" },
       { src: "/apps/drfile/screens/cleaner-light.webp", alt: "The Cleaner showing what can be cleared", caption: "Cleaner" },
       { src: "/apps/drfile/screens/scan-camera.webp", alt: "Scanning an invoice: the page is found and outlined", caption: "Scan documents" },
