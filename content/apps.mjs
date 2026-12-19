@@ -227,7 +227,7 @@ export const APPS = [
     packageId: "com.sharkapps.drfile",
     playUrl: "https://play.google.com/store/apps/details?id=com.sharkapps.drfile",
     privacyUrl: "/apps/drfile/privacy",
-    version: "1.0.0",
+    version: "1.0.1",
     updated: "2026-12-19",
     languages: ["English", "中文", "हिन्दी", "Español", "Français", "العربية", "বাংলা", "Português", "Русский"],
     languageCodes: ["en", "zh", "hi", "es", "fr", "ar", "bn", "pt", "ru"],
